@@ -54,7 +54,10 @@
     "Rappels email idempotents : contrainte unique en base, cron calé sur Europe/Paris, désinscription par utilisateur.",
     "Schéma pensé pour la V2 (household_id déjà prévu pour le partage familial) sans complexifier la V1."
   ],
-  "demo": "https://warranty.squirrel-dev.fr",
+  "kinds": ["web app"],
+      "platforms": [
+        { "store": "web", "url": "https://warranty.squirrel-dev.fr" }
+      ],
   "repo": ""
 },
     {
