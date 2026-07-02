@@ -8,7 +8,7 @@ export function ProjectNode({ data }) {
   if (data.highlighted) cls.push('gnode-hl')
   return (
     <div className={cls.join(' ')} style={{ '--node-accent': data.color }}>
-      <span className="gnode-label">{data.label}.md</span>
+      <span className="gnode-label">{data.label}</span>
       <span className="gnode-sub">{data.sub}</span>
       <Handle type="source" position={Position.Right} />
     </div>
