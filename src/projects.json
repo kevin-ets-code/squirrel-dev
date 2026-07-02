@@ -39,6 +39,25 @@
 },
   "projects": [
     {
+  "id": "squirrel-warranty",
+  "name": "squirrel-warranty.md",
+  "type": "perso",
+  "year": "2026",
+  "status": "En ligne",
+  "title": "Squirrel Warranty",
+  "oneliner": "Webapp pour centraliser ses équipements, suivre leurs garanties et être alerté avant expiration.",
+  "problem": "Les factures et dates de garantie se perdent : impossible de savoir si un appareil est encore couvert au moment d'une panne, et on rate le délai pour faire jouer le SAV.",
+  "solution": "Application web où l'on enregistre ses appareils en quelques clics : photo de la facture, date d'achat, durée de garantie — et l'app calcule automatiquement la date de fin. Tableau de bord avec statut visuel des garanties, inventaire filtrable, et email de rappel automatique 30 jours puis 7 jours avant expiration.",
+  "stack": ["nextjs", "react", "typescript", "tailwindcss", "supabase", "brevo", "vercel", "claudecode", "github"],
+  "highlights": [
+    "Sécurité soignée : RLS testée multi-comptes, URLs signées pour les fichiers, validation des redirections d'auth.",
+    "Rappels email idempotents : contrainte unique en base, cron calé sur Europe/Paris, désinscription par utilisateur.",
+    "Schéma pensé pour la V2 (household_id déjà prévu pour le partage familial) sans complexifier la V1."
+  ],
+  "demo": "https://warranty.squirrel-dev.fr",
+  "repo": ""
+},
+    {
       "id": "karine-de-leusse",
       "name": "karine-de-leusse",
       "type": "pro",

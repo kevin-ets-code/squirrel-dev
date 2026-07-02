@@ -142,5 +142,37 @@
     "url": "https://www.make.com/en",
     "logo": "/logos/make.svg",
     "color": "#6D00CC"
-  }
+  },
+  "nextjs": {
+  "label": "Next.js",
+  "category": "frontend",
+  "description": "Framework React pour le web, avec rendu serveur, routing et optimisations intégrées.",
+  "url": "https://nextjs.org",
+  "logo": "/logos/nextjs.svg",
+  "color": "#000000"
+},
+"typescript": {
+  "label": "TypeScript",
+  "category": "frontend",
+  "description": "Surcouche typée de JavaScript qui sécurise le code et améliore l'autocomplétion.",
+  "url": "https://www.typescriptlang.org",
+  "logo": "/logos/typescript.svg",
+  "color": "#3178C6"
+},
+"tailwindcss": {
+  "label": "Tailwind CSS",
+  "category": "frontend",
+  "description": "Framework CSS utilitaire pour styliser rapidement sans quitter le HTML.",
+  "url": "https://tailwindcss.com",
+  "logo": "/logos/tailwindcss.svg",
+  "color": "#06B6D4"
+},
+"brevo": {
+  "label": "Brevo",
+  "category": "backend",
+  "description": "Plateforme d'envoi d'emails transactionnels et marketing.",
+  "url": "https://www.brevo.com",
+  "logo": "/logos/brevo.svg",
+  "color": "#0B996E"
+}
 }
