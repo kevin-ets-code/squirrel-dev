@@ -174,5 +174,13 @@
   "url": "https://www.brevo.com",
   "logo": "/logos/brevo.svg",
   "color": "#0B996E"
+},
+"pwa": {
+  "label": "PWA",
+  "category": "infra",
+  "description": "Progressive Web App : le site est installable et fonctionne en mode application native.",
+  "url": "https://web.dev/progressive-web-apps/",
+  "logo": "/logos/pwa.svg",
+  "color": "#5A0FC8"
 }
 }
