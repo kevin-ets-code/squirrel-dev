@@ -235,6 +235,30 @@
     { "store": "web", "url": "https://www.neobrain.io/" }
   ],
   "repo": ""
+},
+{
+  "id": "squirrel-nihongo",
+  "name": "squirrel-nihongo",
+  "type": "pro",
+  "year": 2026,
+  "status": "En ligne",
+  "title": "Squirrel Nihongo — apprendre les syllabaires japonais",
+  "oneliner": "Une PWA d'entraînement aux kana (hiragana/katakana) avec révision minutée et tracé au doigt.",
+  "problem": "Mémoriser les deux syllabaires japonais demande une répétition régulière et active. Les outils existants sont souvent lourds ou peu adaptés à une pratique mobile rapide, et n'entraînent pas le tracé manuel des caractères.",
+  "solution": "Une application web installable (PWA), utilisable hors-ligne, qui affiche les syllabes en ordre aléatoire dans le script choisi. L'apprenant devine, s'auto-évalue (correct / à peu près / raté) et suit sa progression via un score de fin de session. Un mode dessin permet de s'entraîner à tracer les kana au doigt sur mobile, et un mode minuté ajoute de la pression pour ancrer les réflexes.",
+  "stack": ["html", "css", "javascript", "pwa"],
+  "metrics": [],
+  "highlights": [
+    "PWA 100% hors-ligne (service worker + précache), sans aucune dépendance ni framework",
+    "Trois modes d'entraînement : reconnaissance, tracé au doigt, et révision minutée",
+    "Auto-évaluation graduée (bon / à peu près / raté) et score de session avec pourcentage de réussite",
+    "Design aligné sur la charte de l'écosystème Squirrel Dev (dark mode + accent orange)"
+  ],
+  "kinds": ["webapp"],
+  "platforms": [
+    { "store": "web", "url": "https://squirrel-jap.vercel.app" }
+  ],
+  "repo": "https://github.com/kevin-ets-code/squirrel-jap"
 }
   ]
 }
