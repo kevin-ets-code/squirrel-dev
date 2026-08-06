@@ -48,7 +48,7 @@
   "oneliner": "Webapp pour centraliser ses équipements, suivre leurs garanties et être alerté avant expiration.",
   "problem": "Les factures et dates de garantie se perdent : impossible de savoir si un appareil est encore couvert au moment d'une panne, et on rate le délai pour faire jouer le SAV.",
   "solution": "Application web où l'on enregistre ses appareils en quelques clics : photo de la facture, date d'achat, durée de garantie — et l'app calcule automatiquement la date de fin. Tableau de bord avec statut visuel des garanties, inventaire filtrable, et email de rappel automatique 30 jours puis 7 jours avant expiration.",
-  "stack": ["nextjs", "react", "typescript", "tailwindcss", "supabase", "brevo", "vercel", "claudecode", "github"],
+  "stack": ["nextjs", "react", "typescript", "tailwindcss", "supabase", "brevo", "vercel", "claudecode", "github","pwa"],
   "highlights": [
     "Sécurité soignée : RLS testée multi-comptes, URLs signées pour les fichiers, validation des redirections d'auth.",
     "Rappels email idempotents : contrainte unique en base, cron calé sur Europe/Paris, désinscription par utilisateur.",
@@ -178,7 +178,8 @@
         "vercel",
         "javascript",
         "css",
-        "github"
+        "github",
+        "pwa"
       ],
       "highlights": [
         "Matchmaking asynchrone : un joueur crée une partie waiting ou rejoint celle d'un inconnu, résultats calculés instantanément à la jonction.",
