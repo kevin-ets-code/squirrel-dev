@@ -123,7 +123,8 @@
       ],
       "kinds": ["app-native"],
       "platforms": [
-        { "store": "Play Store" }
+        { "store": "Play Store" },
+        { "store": "web", "url": "https://bibliogo.fr" }
       ],
       "repo": null
     },
