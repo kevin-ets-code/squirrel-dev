@@ -144,43 +144,59 @@
     "color": "#6D00CC"
   },
   "nextjs": {
-  "label": "Next.js",
-  "category": "frontend",
-  "description": "Framework React pour le web, avec rendu serveur, routing et optimisations intégrées.",
-  "url": "https://nextjs.org",
-  "logo": "/logos/nextjs.svg",
-  "color": "#000000"
-},
-"typescript": {
-  "label": "TypeScript",
-  "category": "frontend",
-  "description": "Surcouche typée de JavaScript qui sécurise le code et améliore l'autocomplétion.",
-  "url": "https://www.typescriptlang.org",
-  "logo": "/logos/typescript.svg",
-  "color": "#3178C6"
-},
-"tailwindcss": {
-  "label": "Tailwind CSS",
-  "category": "frontend",
-  "description": "Framework CSS utilitaire pour styliser rapidement sans quitter le HTML.",
-  "url": "https://tailwindcss.com",
-  "logo": "/logos/tailwindcss.svg",
-  "color": "#06B6D4"
-},
-"brevo": {
-  "label": "Brevo",
-  "category": "backend",
-  "description": "Plateforme d'envoi d'emails transactionnels et marketing.",
-  "url": "https://www.brevo.com",
-  "logo": "/logos/brevo.svg",
-  "color": "#0B996E"
-},
-"pwa": {
-  "label": "PWA",
-  "category": "infra",
-  "description": "Progressive Web App : le site est installable et fonctionne en mode application native.",
-  "url": "https://web.dev/progressive-web-apps/",
-  "logo": "/logos/pwa.svg",
-  "color": "#5A0FC8"
-}
+    "label": "Next.js",
+    "category": "frontend",
+    "description": "Framework React pour le web, avec rendu serveur, routing et optimisations intégrées.",
+    "url": "https://nextjs.org",
+    "logo": "/logos/nextjs.svg",
+    "color": "#000000"
+  },
+  "typescript": {
+    "label": "TypeScript",
+    "category": "frontend",
+    "description": "Surcouche typée de JavaScript qui sécurise le code et améliore l'autocomplétion.",
+    "url": "https://www.typescriptlang.org",
+    "logo": "/logos/typescript.svg",
+    "color": "#3178C6"
+  },
+  "tailwindcss": {
+    "label": "Tailwind CSS",
+    "category": "frontend",
+    "description": "Framework CSS utilitaire pour styliser rapidement sans quitter le HTML.",
+    "url": "https://tailwindcss.com",
+    "logo": "/logos/tailwindcss.svg",
+    "color": "#06B6D4"
+  },
+  "brevo": {
+    "label": "Brevo",
+    "category": "backend",
+    "description": "Plateforme d'envoi d'emails transactionnels et marketing.",
+    "url": "https://www.brevo.com",
+    "logo": "/logos/brevo.svg",
+    "color": "#0B996E"
+  },
+  "pwa": {
+    "label": "PWA",
+    "category": "infra",
+    "description": "Progressive Web App : le site est installable et fonctionne en mode application native.",
+    "url": "https://web.dev/progressive-web-apps/",
+    "logo": "/logos/pwa.svg",
+    "color": "#5A0FC8"
+  },
+  "weweb": {
+    "label": "WeWeb",
+    "category": "no-code",
+    "description": "Éditeur front-end no-code pour construire des applications web connectées à n'importe quel backend.",
+    "url": "https://www.weweb.io",
+    "logo": "",
+    "color": "#3D3DF5"
+  },
+  "xano": {
+    "label": "Xano",
+    "category": "backend",
+    "description": "Backend no-code : base de données, API et logique métier sans serveur à gérer.",
+    "url": "https://www.xano.com",
+    "logo": "",
+    "color": "#1D4ED8"
+  }
 }

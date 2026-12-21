@@ -727,6 +727,7 @@ Le contenu vient d'un fichier **dédié** : [`src/services.json`](src/services.j
 | `stack`           | string[] (ids)      | Ids d'outils (mêmes que `projects.json`). **Peut être vide** → section masquée. |
 | `forWho`          | string              | Cible (« Pour qui »).                                                        |
 | `relatedProjects` | string[] (ids)      | Ids de projets de `projects.json`. **Peut être vide** ; id inconnu **ignoré**. |
+| `featured`        | boolean (optionnel) | Offre phare du **site prospects** (`site-pro/`) : mise en avant sur l'accueil. Ignoré par le portfolio. Un seul service à `true`. |
 
 - **Preview** : les cartes sont disposées en **grille à 2 colonnes** sur desktop
   (pour voir l'offre d'un coup) et repassent en **une seule colonne** sur tablette
@@ -1056,3 +1057,32 @@ vercel --prod    # déploiement en production
 
 Chaque push sur la branche `main` redéploie automatiquement en production une fois
 le projet relié à Vercel.
+
+## 5. Le site prospects (`site-pro/`)
+
+Second site, pensé pour les **clients non techniques**, destiné à
+`kevin.squirrel-dev.fr`. C'est une app React + Vite **séparée**, dans le dossier
+[`site-pro/`](site-pro/), qui **relit les mêmes JSON** que le portfolio
+(`src/projects.json`, `src/services.json`, `src/tools.json`) : un projet ou un
+service ajouté apparaît sur les deux sites.
+
+- Texte propre à ce site (accroche, « Comment je travaille », mentions légales) :
+  [`site-pro/src/site.json`](site-pro/src/site.json).
+- Offre phare = le service avec `"featured": true` dans `services.json`.
+- Pages : `/` (accueil), `/offres/<id>`, `/realisations`, `/contact`,
+  `/mentions-legales`.
+- Formulaire de contact : pas de backend, il ouvre la messagerie du visiteur avec un
+  e-mail pré-rempli vers l'adresse du profil.
+
+```bash
+cd site-pro
+npm install
+npm run dev      # → http://localhost:5173
+npm run build    # → site-pro/dist/
+```
+
+**Déploiement** : un **second projet Vercel** sur le même dépôt, avec
+**Root Directory = `site-pro`** (laisser cochée l'option qui inclut les fichiers
+hors du Root Directory, puisque le site lit `../src/*.json`). Puis ajouter le
+domaine `kevin.squirrel-dev.fr` dans ce projet Vercel et créer l'enregistrement
+DNS `CNAME kevin → cname.vercel-dns.com` chez le registrar.

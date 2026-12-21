@@ -194,6 +194,18 @@ Sous-système caché, déclenché à la découverte. **Volontairement absent de 
 - **Page 404** : [`src/components/NotFound.jsx`](src/components/NotFound.jsx), rendu par [`src/App.jsx`](src/App.jsx) quand `window.location.pathname !== '/'` (toute route est inconnue, l'app n'a pas de routeur). Écran thématique (faux onglet `404.md`, bloc terminal `cat … → No such file or directory`, bouton « ← Retour à l'accueil » qui remet l'URL à `/` via `history.replaceState`). Style 100 % via variables de thème (clair + sombre), bloc « Page 404 » dans `styles.css`. La règle côté hébergeur est dans `vercel.json`.
 - **Message console d'accueil** : [`src/lib/consoleGreeting.js`](src/lib/consoleGreeting.js) (`logConsoleGreeting`), appelé **une fois au niveau module** dans [`src/main.jsx`](src/main.jsx) (pas à chaque render). Email + liens **dérivés de `profile`** (`projects.json`), **rien en dur**, même source que le README. Seul log volontaire ; pas de bruit console en prod au-delà de ça (hors warning de fallback outil déjà existant).
 
+## Site prospects (`site-pro/`)
+
+Second site (React + Vite, app séparée avec son propre `package.json`) pour
+`kevin.squirrel-dev.fr`, cible clients non techniques, **aucun concept IDE**.
+Lit les JSON du portfolio via [`site-pro/src/content.js`](site-pro/src/content.js)
+(`../../src/*.json`, `server.fs.allow: ['..']` en dev) — **ne jamais dupliquer** ce
+contenu ; le texte propre au site est dans [`site-pro/src/site.json`](site-pro/src/site.json).
+Offre phare = service `featured: true` (champ optionnel de `services.json`, ignoré
+par le portfolio). Routeur maison minimal ([`router.jsx`](site-pro/src/router.jsx)),
+`vercel.json` propre (rewrite SPA). Contact = `mailto:` pré-rempli (pas de backend).
+Prix = « Sur devis » (`site.json`). Vérifier aussi `cd site-pro && npm run build`.
+
 ## Règles de travail
 
 - **Toujours vérifier que `npm run build` passe** avant de conclure un changement.
