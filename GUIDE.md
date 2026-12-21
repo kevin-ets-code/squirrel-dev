@@ -1074,7 +1074,7 @@ service ajouté apparaît sur les deux sites.
 - Formulaire de contact : pas de backend, il ouvre la messagerie du visiteur avec un
   e-mail pré-rempli vers l'adresse du profil.
 - Design : **mode sombre par défaut** (bouton ☼/☾ dans l'en-tête, choix mémorisé),
-  palette noir/ivoire/champagne, titres en **Fraunces** et texte en **Manrope**
+  palette noir/ivoire/or (`#d4af37`), titres en **Fraunces** et texte en **Manrope**
   (polices auto-hébergées via `@fontsource`, aucun appel à Google Fonts). Couleurs
   dans les variables en tête de [`site-pro/src/styles.css`](site-pro/src/styles.css).
   Dans les titres de `site.json`, `*mots*` s'affiche en italique doré.
