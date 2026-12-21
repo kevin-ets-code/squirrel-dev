@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useRouter } from '../router.jsx';
 import { featuredService, profile, services, site } from '../content.js';
+import Emph from '../components/Emph.jsx';
 
 // Pas de backend : le formulaire prépare un e-mail dans la messagerie du visiteur.
 // À remplacer par un service de formulaire (Formspree, Tally…) quand Kevin aura choisi.
@@ -31,14 +32,14 @@ export default function Contact() {
     <section className="section">
       <div className="container contact-grid">
         <div>
-          <h1>{site.contact.title}</h1>
+          <h1 className="hero-in"><Emph text={site.contact.title} /></h1>
           <p className="lead">{site.contact.text}</p>
           <p>
             Vous préférez écrire directement ?{' '}
             <a href={`mailto:${profile.email}`}>{profile.email}</a>
           </p>
         </div>
-        <form className="card form" onSubmit={onSubmit}>
+        <form className="card form hero-in" onSubmit={onSubmit}>
           <label>
             Nom
             <input name="nom" autoComplete="name" required />

@@ -11,12 +11,12 @@ export default function Offer({ service: s }) {
       <section className="hero hero-sm">
         <div className="container">
           <p className="eyebrow"><Link to="/#offres">Offres</Link></p>
-          <h1>{s.title}</h1>
-          <p className="lead">{s.tagline}</p>
+          <h1 className="hero-in">{s.title}</h1>
+          <p className="lead hero-in">{s.tagline}</p>
         </div>
       </section>
       <section className="section">
-        <div className="container offer-grid">
+        <div className="container offer-grid reveal">
           <div>
             <p>{s.description}</p>
             <h2 className="h3">Ce qui est inclus</h2>
@@ -43,7 +43,7 @@ export default function Offer({ service: s }) {
       </section>
       {related.length > 0 && (
         <section className="section alt">
-          <div className="container">
+          <div className="container reveal">
             <h2>Exemple de réalisation</h2>
             <div className="grid grid-3">
               {related.map((p) => <ProjectCard key={p.id} project={p} />)}

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useRouter } from '../router.jsx';
 import { displayName, featuredService, site } from '../content.js';
+import ThemeToggle from './ThemeToggle.jsx';
 
 const NAV = [
   { to: '/#offres', label: 'Offres' },
@@ -17,9 +18,10 @@ export default function Header() {
     <header className="header">
       <div className="container header-inner">
         <Link to="/" className="brand" onClick={close}>
-          <span className="brand-mark" aria-hidden="true">K</span>
           {displayName}
         </Link>
+        <div className="header-tools">
+        <ThemeToggle />
         <button
           className="nav-toggle"
           aria-expanded={open}
@@ -28,6 +30,7 @@ export default function Header() {
         >
           Menu
         </button>
+        </div>
         <nav id="nav" className={'nav' + (open ? ' is-open' : '')} aria-label="Navigation principale">
           {NAV.map((n) => (
             <Link

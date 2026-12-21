@@ -205,6 +205,12 @@ Offre phare = service `featured: true` (champ optionnel de `services.json`, igno
 par le portfolio). Routeur maison minimal ([`router.jsx`](site-pro/src/router.jsx)),
 `vercel.json` propre (rewrite SPA). Contact = `mailto:` pré-rempli (pas de backend).
 Prix = « Sur devis » (`site.json`). Vérifier aussi `cd site-pro && npm run build`.
+Design : sombre par défaut (`data-theme` posé dans `index.html`, toggle `ThemeToggle`,
+`localStorage` `pref:theme`), tokens dans `:root` de `site-pro/src/styles.css`,
+Fraunces + Manrope via `@fontsource-variable` (pas de CDN). `*texte*` dans un titre
+→ `<em>` via `Emph`. Animations : `.hero-in` + `.reveal` (`reveal.js`, IntersectionObserver),
+neutralisées par `prefers-reduced-motion`. Vite 7 (Node ≥ 20.19) ; `overrides` Rollup →
+`@rollup/wasm-node` (Smart App Control Windows) — ne pas retirer.
 
 ## Règles de travail
 
