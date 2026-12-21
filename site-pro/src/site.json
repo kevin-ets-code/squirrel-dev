@@ -29,7 +29,7 @@
     "status": "Entrepreneur individuel",
     "siret": "893 847 962 00014",
     "address": "39 rue de la Chapelle, 75018 Paris",
-    "email": "contact@squirrel-dev.fr",
+    "emailReversed": ["ste.salocin.nivek", "moc.liamg"],
     "host": "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis — vercel.com"
   }
 }

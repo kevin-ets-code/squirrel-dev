@@ -1,4 +1,5 @@
 import { displayName, site } from '../content.js';
+import ObfuscatedEmail from '../components/ObfuscatedEmail.jsx';
 import { Link } from '../router.jsx';
 
 export default function Legal() {
@@ -12,7 +13,7 @@ export default function Legal() {
           {displayName}, {l.status}<br />
           SIRET : {l.siret}<br />
           {l.address}<br />
-          E-mail : <a href={`mailto:${l.email}`}>{l.email}</a><br />
+          E-mail : <ObfuscatedEmail parts={l.emailReversed} /><br />
           Contact : <Link to="/contact">formulaire de contact</Link>
         </p>
         <h2>Hébergement</h2>
