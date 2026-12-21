@@ -1,8 +1,8 @@
 {
   "hero": {
     "eyebrow": "Audit d'application WeWeb + Xano",
-    "title": "Votre app WeWeb + Xano est-elle prête à grandir ?",
-    "subtitle": "J'analyse votre application pour repérer les failles de sécurité, les lenteurs et les coûts inutiles. Vous repartez avec un rapport priorisé et un plan d'action clair.",
+    "title": "Votre app WeWeb + Xano est-elle *prête à grandir* ?",
+    "subtitle": "J'audite votre application WeWeb et Xano de fond en comble : structure de la base de données, sécurité, performances et coûts. Vous repartez avec un rapport priorisé et un plan d'action clair.",
     "primaryCta": "Demander un audit",
     "secondaryCta": "Voir toutes les offres"
   },
@@ -20,7 +20,7 @@
   ],
   "pricing": "Sur devis",
   "contact": {
-    "title": "Parlons de votre projet",
+    "title": "Parlons de *votre projet*",
     "text": "Décrivez votre besoin en quelques lignes. Je réponds sous 48 h ouvrées.",
     "auditLabel": "Adresse de votre application (si audit)"
   },
@@ -29,6 +29,7 @@
     "status": "Entrepreneur individuel",
     "siret": "893 847 962 00014",
     "address": "39 rue de la Chapelle, 75018 Paris",
+    "email": "contact@squirrel-dev.fr",
     "host": "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis — vercel.com"
   }
 }

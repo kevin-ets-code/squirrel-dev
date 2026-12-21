@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Link, useRouter } from '../router.jsx';
 import { displayName, featuredService, site } from '../content.js';
+import ThemeToggle from './ThemeToggle.jsx';
+import { Menu, X } from 'lucide-react';
 
 const NAV = [
   { to: '/#offres', label: 'Offres' },
@@ -17,17 +19,20 @@ export default function Header() {
     <header className="header">
       <div className="container header-inner">
         <Link to="/" className="brand" onClick={close}>
-          <span className="brand-mark" aria-hidden="true">K</span>
           {displayName}
         </Link>
+        <div className="header-tools">
+        <ThemeToggle />
         <button
           className="nav-toggle"
           aria-expanded={open}
           aria-controls="nav"
+          aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
           onClick={() => setOpen((o) => !o)}
         >
-          Menu
+          {open ? <X size={18} strokeWidth={1.5} aria-hidden="true" /> : <Menu size={18} strokeWidth={1.5} aria-hidden="true" />}
         </button>
+        </div>
         <nav id="nav" className={'nav' + (open ? ' is-open' : '')} aria-label="Navigation principale">
           {NAV.map((n) => (
             <Link

@@ -203,8 +203,15 @@ Lit les JSON du portfolio via [`site-pro/src/content.js`](site-pro/src/content.j
 contenu ; le texte propre au site est dans [`site-pro/src/site.json`](site-pro/src/site.json).
 Offre phare = service `featured: true` (champ optionnel de `services.json`, ignoré
 par le portfolio). Routeur maison minimal ([`router.jsx`](site-pro/src/router.jsx)),
-`vercel.json` propre (rewrite SPA). Contact = `mailto:` pré-rempli (pas de backend).
+`vercel.json` propre (rewrite SPA). Contact = `POST /api/contact` (fonction Vercel [`site-pro/api/contact.js`](site-pro/api/contact.js) → API transactionnelle Brevo), anti-spam champ piège `website` + Turnstile (`components/Turnstile.jsx`, désactivé si `VITE_TURNSTILE_SITE_KEY` absente) ; clés en variables d'env (`.env.example`). `profile.email` est **retiré du bundle** par un plugin de `vite.config.js` — ne jamais réafficher cet e-mail sur ce site (seule adresse visible : `legal.email` = contact@squirrel-dev.fr, dans les mentions légales).
 Prix = « Sur devis » (`site.json`). Vérifier aussi `cd site-pro && npm run build`.
+Design : sombre par défaut (`data-theme` posé dans `index.html`, toggle `ThemeToggle`,
+`localStorage` `pref:theme`), tokens dans `:root` de `site-pro/src/styles.css`,
+Fraunces + Manrope via `@fontsource-variable` (pas de CDN). `*texte*` dans un titre
+→ `<em>` via `Emph`. Icônes = **lucide-react** uniquement (pas de caractères →/↗/☼), coches via `Ticks`.
+Titres de projets : `--`/`—` affichés en ` · ` (`cleanTitle`), périodes en tiret court (`cleanPeriod`). Animations : `.hero-in` + `.reveal` (`reveal.js`, IntersectionObserver),
+neutralisées par `prefers-reduced-motion`. Vite 7 (Node ≥ 20.19) ; `overrides` Rollup →
+`@rollup/wasm-node` (Smart App Control Windows) — ne pas retirer.
 
 ## Règles de travail
 

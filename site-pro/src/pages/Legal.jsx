@@ -1,4 +1,5 @@
-import { displayName, profile, site } from '../content.js';
+import { displayName, site } from '../content.js';
+import { Link } from '../router.jsx';
 
 export default function Legal() {
   const l = site.legal;
@@ -11,15 +12,18 @@ export default function Legal() {
           {displayName}, {l.status}<br />
           SIRET : {l.siret}<br />
           {l.address}<br />
-          Contact : <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          E-mail : <a href={`mailto:${l.email}`}>{l.email}</a><br />
+          Contact : <Link to="/contact">formulaire de contact</Link>
         </p>
         <h2>Hébergement</h2>
         <p>{l.host}</p>
         <h2>Données personnelles</h2>
         <p>
-          Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience.
-          Le formulaire de contact ouvre votre messagerie : aucune donnée n'est stockée par le site.
-          Les e-mails reçus servent uniquement à répondre à votre demande.
+          Ce site n'utilise aucun outil de mesure d'audience ni cookie publicitaire.
+          Les informations saisies dans le formulaire de contact (nom, e-mail, message) me sont
+          transmises par e-mail via le service Brevo (société française) et ne sont pas stockées par le site.
+          Elles servent uniquement à répondre à votre demande. Le formulaire est protégé
+          contre les robots par Cloudflare Turnstile.
         </p>
       </div>
     </section>

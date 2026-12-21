@@ -1071,8 +1071,24 @@ service ajouté apparaît sur les deux sites.
 - Offre phare = le service avec `"featured": true` dans `services.json`.
 - Pages : `/` (accueil), `/offres/<id>`, `/realisations`, `/contact`,
   `/mentions-legales`.
-- Formulaire de contact : pas de backend, il ouvre la messagerie du visiteur avec un
-  e-mail pré-rempli vers l'adresse du profil.
+- Formulaire de contact : il poste vers la fonction Vercel
+  [`site-pro/api/contact.js`](site-pro/api/contact.js), qui envoie la demande par
+  e-mail via l'API transactionnelle **Brevo**. Anti-spam : champ piège invisible + **Cloudflare Turnstile**.
+  L'adresse e-mail du profil n'apparaît nulle part sur ce site (elle est retirée du
+  bundle au build). Variables à renseigner dans Vercel (modèle :
+  [`site-pro/.env.example`](site-pro/.env.example)) : `VITE_TURNSTILE_SITE_KEY`,
+  `TURNSTILE_SECRET_KEY`, `BREVO_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` (expéditeur vérifié dans Brevo), `CONTACT_FROM_NAME`.
+  En local, `npm run dev` ne sert pas `/api` : utiliser `npx vercel dev` pour tester l'envoi.
+- Design : **mode sombre par défaut** (bouton ☼/☾ dans l'en-tête, choix mémorisé),
+  palette noir/ivoire/or (`#d4af37`), titres en **Fraunces** et texte en **Manrope**
+  (polices auto-hébergées via `@fontsource`, aucun appel à Google Fonts). Couleurs
+  dans les variables en tête de [`site-pro/src/styles.css`](site-pro/src/styles.css).
+  Dans les titres de `site.json`, `*mots*` s'affiche en italique doré.
+- Animations : apparition douce au défilement (classe `.reveal`), coupées si le
+  visiteur a activé « réduire les animations ».
+- Node.js **20.19+** requis (Vite 7). Sous Windows, `package.json` force Rollup en
+  version WebAssembly (`overrides`) pour éviter le blocage du module natif par
+  Smart App Control.
 
 ```bash
 cd site-pro

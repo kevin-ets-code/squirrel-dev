@@ -11,8 +11,8 @@ export default function Work() {
     <>
       <section className="hero hero-sm">
         <div className="container">
-          <h1>Réalisations</h1>
-          <p className="lead">Des sites et des applications en ligne, pour des clients et pour moi.</p>
+          <h1 className="hero-in">Réalisations</h1>
+          <p className="lead hero-in">Des sites et des applications en ligne, pour des clients et pour moi.</p>
         </div>
       </section>
       {groups.map((g) => {
@@ -20,7 +20,7 @@ export default function Work() {
         if (!items.length) return null;
         return (
           <section key={g.key} className="section">
-            <div className="container">
+            <div className="container reveal">
               <h2>{g.title}</h2>
               <div className="grid grid-3">
                 {items.map((p) => <ProjectCard key={p.id} project={p} detailed />)}

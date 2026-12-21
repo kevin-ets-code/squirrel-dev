@@ -1,4 +1,4 @@
-import { tools, toolLabel } from '../content.js';
+import { toolLabel } from '../content.js';
 
 // Pastilles d'outils (ids → labels via tools.json). Rien si la liste est vide.
 export default function ToolChips({ ids = [] }) {
@@ -7,7 +7,6 @@ export default function ToolChips({ ids = [] }) {
     <ul className="chips" aria-label="Outils">
       {ids.map((id) => (
         <li key={id} className="chip">
-          <span className="chip-dot" style={{ background: tools[id]?.color || 'var(--muted)' }} aria-hidden="true" />
           {toolLabel(id)}
         </li>
       ))}

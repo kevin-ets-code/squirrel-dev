@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useRouter } from './router.jsx';
+import { observeReveals } from './reveal.js';
 import { displayName, profile, serviceById } from './content.js';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
@@ -28,6 +29,8 @@ export default function App() {
   const { path } = useRouter();
   const { page, title } = resolve(path);
   const base = `${displayName} · ${profile.role}`;
+
+  useEffect(() => observeReveals(), [path]);
 
   useEffect(() => {
     document.title = title ? `${title} · ${base}` : base;
