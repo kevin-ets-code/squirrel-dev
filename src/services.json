@@ -1,5 +1,26 @@
 [
   {
+    "id": "audit-weweb-xano",
+    "title": "Audit d'application WeWeb + Xano",
+    "tagline": "Votre app WeWeb + Xano passée au crible : sécurité, performance, coûts.",
+    "description": "Votre application WeWeb + Xano rame, coûte de plus en plus cher ou doit passer à l'échelle ? J'analyse le front WeWeb et le backend Xano pour repérer les failles de sécurité, les lenteurs et les sources de coûts inutiles. Vous repartez avec un rapport priorisé et un plan d'action clair, que vous pouvez suivre seul ou avec moi.",
+    "deliverables": [
+      "Revue de la base de données et des workflows Xano",
+      "Contrôle de la sécurité : authentification, permissions des endpoints, données exposées",
+      "Analyse des performances : requêtes, appels API côté WeWeb",
+      "Optimisation des coûts du plan Xano",
+      "Rapport priorisé (critique, important, confort) avec estimation d'effort",
+      "Appel de restitution"
+    ],
+    "stack": [
+      "weweb",
+      "xano"
+    ],
+    "forWho": "Startups, PME et porteurs de projet avec une app WeWeb + Xano en production",
+    "relatedProjects": [],
+    "featured": true
+  },
+  {
     "id": "site-vitrine",
     "title": "Site vitrine & présence web",
     "tagline": "Un site vitrine professionnel, sur mesure et autonome.",
@@ -11,9 +32,14 @@
       "Mise en ligne et nom de domaine",
       "Formation à l'autonomie pour la mise à jour des contenus"
     ],
-    "stack": ["webflow", "claudecode"],
+    "stack": [
+      "webflow",
+      "claudecode"
+    ],
     "forWho": "Indépendants, professions libérales, TPE/PME",
-    "relatedProjects": ["karine-de-leusse"]
+    "relatedProjects": [
+      "karine-de-leusse"
+    ]
   },
   {
     "id": "application",
@@ -26,9 +52,15 @@
       "Base de données et authentification (Supabase)",
       "Déploiement et mise en production"
     ],
-    "stack": ["flutter", "supabase", "claudecode"],
+    "stack": [
+      "flutter",
+      "supabase",
+      "claudecode"
+    ],
     "forWho": "Startups, porteurs de projet, TPE",
-    "relatedProjects": ["bibliogo"]
+    "relatedProjects": [
+      "bibliogo"
+    ]
   },
   {
     "id": "automatisation-ia",
@@ -41,7 +73,11 @@
       "Connexion entre vos outils existants",
       "Intégration de fonctionnalités IA"
     ],
-    "stack": ["n8n", "make", "claudecode"],
+    "stack": [
+      "n8n",
+      "make",
+      "claudecode"
+    ],
     "forWho": "TPE/PME, agences, indépendants",
     "relatedProjects": []
   },
