@@ -1,13 +1,13 @@
 // Fonction serverless Vercel : POST /api/contact
 // Reçoit le formulaire, filtre les bots (champ piège + Cloudflare Turnstile),
-// puis envoie la demande par e-mail via Resend. L'adresse de réception n'est
+// puis envoie la demande par e-mail via l'API transactionnelle Brevo. L'adresse de réception n'est
 // jamais exposée au navigateur : elle vit dans les variables d'environnement.
 //
 // Variables (Vercel → Settings → Environment Variables) :
-//   RESEND_API_KEY        clé API Resend
+//   BREVO_API_KEY         clé API Brevo (SMTP & API → Clés API)
 //   CONTACT_TO_EMAIL      adresse qui reçoit les demandes
-//   CONTACT_FROM_EMAIL    expéditeur vérifié chez Resend, ex. "Site <contact@squirrel-dev.fr>"
-//                         (par défaut "onboarding@resend.dev", qui n'envoie qu'à l'adresse du compte Resend)
+//   CONTACT_FROM_EMAIL    expéditeur vérifié dans Brevo (Expéditeurs, domaines et IP dédiées)
+//   CONTACT_FROM_NAME     nom affiché de l'expéditeur (optionnel, défaut "Site prospects")
 //   TURNSTILE_SECRET_KEY  clé secrète Turnstile (si absente, la vérification est sautée : dev local)
 
 const LIMITS = { nom: 120, email: 200, offre: 120, app: 300, message: 5000 };
@@ -55,8 +55,8 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'captcha_failed' });
   }
 
-  const { RESEND_API_KEY, CONTACT_TO_EMAIL } = process.env;
-  if (!RESEND_API_KEY || !CONTACT_TO_EMAIL) {
+  const { BREVO_API_KEY, CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL, CONTACT_FROM_NAME } = process.env;
+  if (!BREVO_API_KEY || !CONTACT_TO_EMAIL || !CONTACT_FROM_EMAIL) {
     return res.status(500).json({ error: 'not_configured' });
   }
 
@@ -69,15 +69,15 @@ export default async function handler(req, res) {
     f.message,
   ].filter((l) => l !== null).join('\n');
 
-  const r = await fetch('https://api.resend.com/emails', {
+  const r = await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST',
-    headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    headers: { 'api-key': BREVO_API_KEY, 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify({
-      from: process.env.CONTACT_FROM_EMAIL || 'Site prospects <onboarding@resend.dev>',
-      to: [CONTACT_TO_EMAIL],
-      reply_to: f.email,
+      sender: { name: CONTACT_FROM_NAME || 'Site prospects', email: CONTACT_FROM_EMAIL },
+      to: [{ email: CONTACT_TO_EMAIL }],
+      replyTo: { email: f.email, name: f.nom },
       subject: `[Site] ${f.offre || 'Autre demande'} · ${f.nom}`,
-      text,
+      textContent: text,
     }),
   });
   if (!r.ok) return res.status(502).json({ error: 'send_failed' });

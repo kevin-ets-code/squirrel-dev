@@ -1073,11 +1073,11 @@ service ajouté apparaît sur les deux sites.
   `/mentions-legales`.
 - Formulaire de contact : il poste vers la fonction Vercel
   [`site-pro/api/contact.js`](site-pro/api/contact.js), qui envoie la demande par
-  e-mail via **Resend**. Anti-spam : champ piège invisible + **Cloudflare Turnstile**.
+  e-mail via l'API transactionnelle **Brevo**. Anti-spam : champ piège invisible + **Cloudflare Turnstile**.
   L'adresse e-mail du profil n'apparaît nulle part sur ce site (elle est retirée du
   bundle au build). Variables à renseigner dans Vercel (modèle :
   [`site-pro/.env.example`](site-pro/.env.example)) : `VITE_TURNSTILE_SITE_KEY`,
-  `TURNSTILE_SECRET_KEY`, `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`.
+  `TURNSTILE_SECRET_KEY`, `BREVO_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` (expéditeur vérifié dans Brevo), `CONTACT_FROM_NAME`.
   En local, `npm run dev` ne sert pas `/api` : utiliser `npx vercel dev` pour tester l'envoi.
 - Design : **mode sombre par défaut** (bouton ☼/☾ dans l'en-tête, choix mémorisé),
   palette noir/ivoire/or (`#d4af37`), titres en **Fraunces** et texte en **Manrope**

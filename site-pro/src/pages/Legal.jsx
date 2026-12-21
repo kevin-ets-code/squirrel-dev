@@ -20,7 +20,7 @@ export default function Legal() {
         <p>
           Ce site n'utilise aucun outil de mesure d'audience ni cookie publicitaire.
           Les informations saisies dans le formulaire de contact (nom, e-mail, message) me sont
-          transmises par e-mail via le service Resend et ne sont pas stockées par le site.
+          transmises par e-mail via le service Brevo (société française) et ne sont pas stockées par le site.
           Elles servent uniquement à répondre à votre demande. Le formulaire est protégé
           contre les robots par Cloudflare Turnstile.
         </p>

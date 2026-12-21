@@ -6,7 +6,7 @@ import Turnstile, { turnstileEnabled } from '../components/Turnstile.jsx';
 import { Send, Check } from 'lucide-react';
 
 // Le formulaire poste vers /api/contact (fonction Vercel) qui envoie l'e-mail via
-// Resend. Anti-spam : champ piège « website » + Cloudflare Turnstile.
+// Brevo. Anti-spam : champ piège « website » + Cloudflare Turnstile.
 // L'adresse de réception n'apparaît pas sur le site.
 const ERRORS = {
   invalid_fields: 'Vérifiez votre nom, votre e-mail et votre message (10 caractères minimum).',
