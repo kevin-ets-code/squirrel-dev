@@ -5,7 +5,7 @@
     "tagline": "Votre app WeWeb + Xano passée au crible : sécurité, performance, coûts.",
     "description": "Votre application WeWeb + Xano rame, coûte de plus en plus cher ou doit passer à l'échelle ? J'analyse le front WeWeb et le backend Xano pour repérer les failles de sécurité, les lenteurs et les sources de coûts inutiles. Vous repartez avec un rapport priorisé et un plan d'action clair, que vous pouvez suivre seul ou avec moi.",
     "deliverables": [
-      "Revue de la base de données et des workflows Xano",
+      "Structure de la base de données Xano : tables, relations, index et workflows",
       "Contrôle de la sécurité : authentification, permissions des endpoints, données exposées",
       "Analyse des performances : requêtes, appels API côté WeWeb",
       "Optimisation des coûts du plan Xano",
