@@ -12,6 +12,7 @@ export default function Legal() {
           {displayName}, {l.status}<br />
           SIRET : {l.siret}<br />
           {l.address}<br />
+          E-mail : <a href={`mailto:${l.email}`}>{l.email}</a><br />
           Contact : <Link to="/contact">formulaire de contact</Link>
         </p>
         <h2>Hébergement</h2>
