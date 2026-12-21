@@ -27,8 +27,8 @@
   "portfolioUrl": "https://squirrel-dev.fr",
   "legal": {
     "status": "Entrepreneur individuel",
-    "siret": "[SIRET à compléter]",
-    "address": "[Adresse à compléter]",
+    "siret": "893 847 962 00014",
+    "address": "39 rue de la Chapelle, 75018 Paris",
     "host": "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis — vercel.com"
   }
 }
