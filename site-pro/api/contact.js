@@ -57,6 +57,8 @@ export default async function handler(req, res) {
 
   const { BREVO_API_KEY, CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL, CONTACT_FROM_NAME } = process.env;
   if (!BREVO_API_KEY || !CONTACT_TO_EMAIL || !CONTACT_FROM_EMAIL) {
+    const missing = ['BREVO_API_KEY', 'CONTACT_TO_EMAIL', 'CONTACT_FROM_EMAIL'].filter((k) => !process.env[k]);
+    console.error(`[contact] Variables d'environnement manquantes : ${missing.join(', ')} (ajoutées sans redéployer ?)`);
     return res.status(500).json({ error: 'not_configured' });
   }
 
@@ -80,6 +82,11 @@ export default async function handler(req, res) {
       textContent: text,
     }),
   });
-  if (!r.ok) return res.status(502).json({ error: 'send_failed' });
+  if (!r.ok) {
+    // Message de Brevo (clé invalide, IP non autorisée, expéditeur non vérifié…) visible dans les logs Vercel.
+    const detail = await r.text().catch(() => '');
+    console.error(`[contact] Brevo a refusé l'envoi (HTTP ${r.status}) : ${detail.slice(0, 500)}`);
+    return res.status(502).json({ error: 'send_failed' });
+  }
   return res.status(200).json({ ok: true });
 }

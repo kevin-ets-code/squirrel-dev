@@ -49,7 +49,7 @@ export default function Contact() {
       form.reset();
     } catch (err) {
       setStatus('error');
-      setError(ERRORS[err.message] || GENERIC);
+      setError(ERRORS[err.message] || `${GENERIC} (code : ${err.message || 'inconnu'})`);
       setToken('');
       setResetKey((k) => k + 1);
     }
