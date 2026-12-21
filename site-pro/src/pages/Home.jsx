@@ -1,12 +1,14 @@
 import { Link } from '../router.jsx';
 import {
-  displayName, featuredService, otherServices, profile, site, sortedProjects,
+  cleanPeriod, displayName, featuredService, otherServices, profile, site, sortedProjects,
 } from '../content.js';
 import ServiceCard from '../components/ServiceCard.jsx';
 import ProjectCard from '../components/ProjectCard.jsx';
 import ToolChips from '../components/ToolChips.jsx';
 import CtaBand from '../components/CtaBand.jsx';
 import Emph from '../components/Emph.jsx';
+import Ticks from '../components/Ticks.jsx';
+import { ArrowRight } from 'lucide-react';
 
 export default function Home() {
   const f = featuredService;
@@ -20,7 +22,7 @@ export default function Home() {
           <h1 className="hero-in"><Emph text={site.hero.title} /></h1>
           <p className="lead hero-in">{site.hero.subtitle}</p>
           <div className="actions hero-in">
-            <Link to={`/contact?offre=${f.id}`} className="btn btn-primary">{site.hero.primaryCta}</Link>
+            <Link to={`/contact?offre=${f.id}`} className="btn btn-primary">{site.hero.primaryCta} <ArrowRight size={17} strokeWidth={1.75} aria-hidden="true" /></Link>
             <Link to="/#offres" className="btn btn-ghost">{site.hero.secondaryCta}</Link>
           </div>
         </div>
@@ -36,15 +38,13 @@ export default function Home() {
             <ToolChips ids={f.stack} />
             <p className="price">{site.pricing}</p>
             <div className="actions">
-              <Link to={`/contact?offre=${f.id}`} className="btn btn-primary">{site.hero.primaryCta}</Link>
+              <Link to={`/contact?offre=${f.id}`} className="btn btn-primary">{site.hero.primaryCta} <ArrowRight size={17} strokeWidth={1.75} aria-hidden="true" /></Link>
               <Link to={`/offres/${f.id}`} className="btn btn-ghost">Détail de l'audit</Link>
             </div>
           </div>
           <div className="card">
             <h3>Ce que je vérifie</h3>
-            <ul className="ticks">
-              {f.deliverables.map((d) => <li key={d}>{d}</li>)}
-            </ul>
+            <Ticks items={f.deliverables} />
           </div>
         </div>
       </section>
@@ -81,7 +81,7 @@ export default function Home() {
               <p className="eyebrow"><span className="num">04</span>Réalisations</p>
               <h2 id="realisations-title">Réalisations clients</h2>
             </div>
-            <Link to="/realisations" className="card-link">Toutes les réalisations <span aria-hidden="true">→</span></Link>
+            <Link to="/realisations" className="card-link">Toutes les réalisations <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" /></Link>
           </div>
           <div className="grid grid-3">
             {clientWork.map((p) => <ProjectCard key={p.id} project={p} />)}
@@ -114,7 +114,7 @@ export default function Home() {
           <ol className="timeline">
             {profile.experiences.map((e) => (
               <li key={e.period}>
-                <p className="card-meta">{e.period}</p>
+                <p className="card-meta">{cleanPeriod(e.period)}</p>
                 <h3>{e.role}</h3>
                 <p className="muted small">{e.context}</p>
                 <p>{e.description}</p>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Moon, Sun } from 'lucide-react';
 
 // Sombre par défaut ; le choix du visiteur est gardé en localStorage (pref:theme).
 // Le thème initial est posé avant le rendu par le script inline d'index.html (pas de flash).
@@ -21,7 +22,7 @@ export default function ThemeToggle() {
       aria-label={next === 'light' ? 'Passer en mode clair' : 'Passer en mode sombre'}
       title={next === 'light' ? 'Mode clair' : 'Mode sombre'}
     >
-      <span aria-hidden="true">{theme === 'dark' ? '☼' : '☾'}</span>
+      {theme === 'dark' ? <Sun size={17} strokeWidth={1.5} aria-hidden="true" /> : <Moon size={17} strokeWidth={1.5} aria-hidden="true" />}
     </button>
   );
 }

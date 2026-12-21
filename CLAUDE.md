@@ -208,7 +208,8 @@ Prix = « Sur devis » (`site.json`). Vérifier aussi `cd site-pro && npm run bu
 Design : sombre par défaut (`data-theme` posé dans `index.html`, toggle `ThemeToggle`,
 `localStorage` `pref:theme`), tokens dans `:root` de `site-pro/src/styles.css`,
 Fraunces + Manrope via `@fontsource-variable` (pas de CDN). `*texte*` dans un titre
-→ `<em>` via `Emph`. Animations : `.hero-in` + `.reveal` (`reveal.js`, IntersectionObserver),
+→ `<em>` via `Emph`. Icônes = **lucide-react** uniquement (pas de caractères →/↗/☼), coches via `Ticks`.
+Titres de projets : `--`/`—` affichés en ` · ` (`cleanTitle`), périodes en tiret court (`cleanPeriod`). Animations : `.hero-in` + `.reveal` (`reveal.js`, IntersectionObserver),
 neutralisées par `prefers-reduced-motion`. Vite 7 (Node ≥ 20.19) ; `overrides` Rollup →
 `@rollup/wasm-node` (Smart App Control Windows) — ne pas retirer.
 

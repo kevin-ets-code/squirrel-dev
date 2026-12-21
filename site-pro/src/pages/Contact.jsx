@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useRouter } from '../router.jsx';
 import { featuredService, profile, services, site } from '../content.js';
 import Emph from '../components/Emph.jsx';
+import { Send } from 'lucide-react';
 
 // Pas de backend : le formulaire prépare un e-mail dans la messagerie du visiteur.
 // À remplacer par un service de formulaire (Formspree, Tally…) quand Kevin aura choisi.
@@ -65,7 +66,7 @@ export default function Contact() {
             Votre besoin
             <textarea name="message" rows={5} required />
           </label>
-          <button type="submit" className="btn btn-primary btn-block">Envoyer</button>
+          <button type="submit" className="btn btn-primary btn-block">Envoyer <Send size={16} strokeWidth={1.75} aria-hidden="true" /></button>
           {sent && (
             <p className="muted small" role="status">
               Votre messagerie s'est ouverte avec le message prêt à envoyer. Sinon, écrivez à {profile.email}.

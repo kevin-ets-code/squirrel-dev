@@ -3,6 +3,8 @@ import { projectById, site } from '../content.js';
 import ToolChips from '../components/ToolChips.jsx';
 import ProjectCard from '../components/ProjectCard.jsx';
 import CtaBand from '../components/CtaBand.jsx';
+import Ticks from '../components/Ticks.jsx';
+import { ArrowRight } from 'lucide-react';
 
 export default function Offer({ service: s }) {
   const related = (s.relatedProjects || []).map(projectById).filter(Boolean);
@@ -20,9 +22,7 @@ export default function Offer({ service: s }) {
           <div>
             <p>{s.description}</p>
             <h2 className="h3">Ce qui est inclus</h2>
-            <ul className="ticks">
-              {s.deliverables.map((d) => <li key={d}>{d}</li>)}
-            </ul>
+            <Ticks items={s.deliverables} />
           </div>
           <aside className="card offer-aside">
             <p className="card-meta">Pour qui</p>
@@ -36,7 +36,7 @@ export default function Offer({ service: s }) {
             <p className="card-meta">Tarif</p>
             <p className="price">{site.pricing}</p>
             <Link to={`/contact?offre=${s.id}`} className="btn btn-primary btn-block">
-              {s.featured ? site.hero.primaryCta : 'Demander un devis'}
+              {s.featured ? site.hero.primaryCta : 'Demander un devis'} <ArrowRight size={17} strokeWidth={1.75} aria-hidden="true" />
             </Link>
           </aside>
         </div>

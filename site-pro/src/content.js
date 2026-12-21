@@ -11,8 +11,11 @@ export { site, services, tools };
 export const profile = portfolio.profile;
 export const projects = portfolio.projects;
 
-// "Site vitrine -- Karine de Leusse" → "Site vitrine — Karine de Leusse"
-export const cleanTitle = (t = '') => t.replace(/\s--\s/g, ' — ');
+// "Site vitrine -- Karine de Leusse" → "Site vitrine · Karine de Leusse"
+export const cleanTitle = (t = '') => t.replace(/\s+(--|—)\s+/g, ' · ');
+
+// "2020 — aujourd'hui" → "2020 – aujourd'hui" (tiret court d'intervalle)
+export const cleanPeriod = (t = '') => t.replace(/\s*—\s*/g, ' – ');
 
 export const featuredService = services.find((s) => s.featured) || services[0];
 export const otherServices = services.filter((s) => s !== featuredService);
